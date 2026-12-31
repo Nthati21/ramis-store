@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rami's Fresh Store</title>
+<meta name="claude:search" content="Online store for Rami's Fruits and Veggies in Pretoria, South Africa. Browse fresh fruit and vegetables priced in rands, filter and search, add to a cart, sign up or log in, choose a delivery method and pay with a Paystack test checkout, then see your orders. Green, red and yellow market style with Times New Roman text.">
+<meta name="description" content="Order fresh fruit and vegetables from Rami's Fruits and Veggies in Pretoria. Prices in rands, delivery or collection.">
+<style>
+/* Plan: fresh-market store. Green header, red price tags, sun-yellow promo, cream paper. Times New Roman throughout (client's choice). */
+:root{--bg:#f3f8ee;--surface:#fff;--ink:#1a2a1c;--muted:#566657;--line:#d9e4d0;--green:#17652f;--green2:#1b7a37;--red:#c9261d;--sun:#f7c52b;--on-green:#fff;--shadow:rgba(23,101,47,.25);--ok:#17652f;--warn:#9a6700;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a10;--surface:#15261a;--ink:#eef3e8;--muted:#a6b8a8;--line:#27402c;--green:#2f9a4f;--green2:#3fb561;--red:#ef5a50;--sun:#f7c52b;--shadow:rgba(0,0,0,.5);--ok:#58d17b;--warn:#f2c14e;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a10;--surface:#15261a;--ink:#eef3e8;--muted:#a6b8a8;--line:#27402c;--green:#2f9a4f;--green2:#3fb561;--red:#ef5a50;--sun:#f7c52b;--shadow:rgba(0,0,0,.5);--ok:#58d17b;--warn:#f2c14e;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Times New Roman',Times,serif;font-size:18px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto}
+.muted{color:var(--muted)}
+.btn{display:inline-block;font:700 1rem 'Times New Roman',Times,serif;padding:11px 22px;border-radius:999px;border:2px solid var(--green);background:var(--green);color:var(--on-green);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:7px 16px;font-size:.92rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.strip{background:var(--green);color:var(--on-green);font-size:.9rem;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+.strip .wrap{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding:6px max(16px,env(safe-area-inset-left,0px))}
+header.main{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:58px;height:58px}
+.brand b{display:block;font-size:1.5rem;color:var(--red);line-height:1}
+.brand span{font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+nav.menu{display:flex;gap:6px 18px;flex-wrap:wrap;margin-left:auto;align-items:center;font-weight:700}
+nav.menu a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.menu a:hover,nav.menu a[aria-current="page"]{border-color:var(--red)}
+.cartlink{background:var(--red);color:#fff;border-radius:999px;padding:6px 16px!important;border:0!important}
+.cartlink span{background:var(--sun);color:#1a2a1c;border-radius:999px;padding:0 8px;margin-left:6px;font-size:.9rem}
+.modebar{background:var(--sun);color:#2b2200;font-size:.92rem;padding:8px 16px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));text-align:center}
+main{padding-block:26px 60px;min-height:60vh}
+.hero{position:relative;border-radius:14px;overflow:hidden;color:#fff;background:#0f3b1d;min-height:300px;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/hero.jpg) center/cover;opacity:.55}
+.hero .in{position:relative;padding:40px clamp(20px,5vw,56px);max-width:620px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hero p{font-size:1.15rem;margin:12px 0 22px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+h2.sec{font-size:1.8rem;margin:38px 0 6px;color:var(--green)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.95rem}
+.facts b{display:block;font-size:1.1rem;color:var(--green)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.cat{position:relative;border-radius:12px;overflow:hidden;min-height:130px;color:#fff;text-decoration:none;display:flex;align-items:flex-end;background:#123}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat span{position:relative;width:100%;padding:28px 14px 10px;font-weight:700;font-size:1.15rem;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 24px -16px var(--shadow)}
+.card .ph{position:relative;display:block;aspect-ratio:4/3;background:var(--line)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;right:10px;bottom:10px;background:var(--red);color:#fff;font-weight:700;padding:3px 12px;border-radius:6px;font-size:1.05rem}
+.tag small{font-weight:400;font-size:.8em}
+.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.2rem}
+.card h3 a{text-decoration:none}
+.card .cat-l{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card .row{display:flex;gap:8px;align-items:center;margin-top:auto}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:32px;height:32px;border:0;background:transparent;color:var(--ink);font:700 1.1rem 'Times New Roman',serif;cursor:pointer}
+.qty button:hover{background:var(--line)}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.tools input{max-width:320px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.detail img{width:100%;border-radius:12px;display:block}
+.price{font-size:2rem;color:var(--red);font-weight:700}
+.line{display:grid;grid-template-columns:70px 1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img{width:70px;height:52px;object-fit:cover;border-radius:6px}
+.sum{display:grid;gap:6px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .tot{font-size:1.3rem;font-weight:700;border-top:2px solid var(--line);padding-top:8px;margin-top:4px}
+label.f,div.f{display:grid;gap:4px;font-weight:700;font-size:.95rem;margin-bottom:12px}
+.phone{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px}.phone select,.phone input{min-width:0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt input{width:auto;margin-top:6px}
+.opt:has(input:checked){border-color:var(--green);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.opt b{display:block}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:700;border:1px solid currentColor}
+.pill.paid,.pill.delivered{color:var(--ok)}.pill.pending{color:var(--warn)}.pill.failed,.pill.cancelled{color:var(--bad)}
+.order{margin-bottom:16px}
+.order header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.msg{padding:10px 14px;border-radius:8px;margin:12px 0;font-size:.98rem}
+.msg.err{background:color-mix(in srgb,var(--bad) 14%,transparent);border:1px solid var(--bad)}
+.msg.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid var(--ok)}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.pol h3{margin:18px 0 4px;color:var(--green)}
+footer.main{border-top:1px solid var(--line);padding-block:26px 40px;display:flex;gap:12px 30px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:.92rem}
+footer.main a{margin-right:14px}
+dialog{border:0;border-radius:14px;padding:24px;max-width:min(440px,calc(100vw - 32px));width:100%;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.cardbox{background:#0f2a18;color:#fff;border-radius:10px;padding:14px;font-size:.92rem;margin:10px 0}
+@media (max-width:900px){.grid,.cats,.facts{grid-template-columns:repeat(2,1fr)}.two,.detail{grid-template-columns:1fr}}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.line{grid-template-columns:56px 1fr auto;}.line img{width:56px;height:44px}.line .lt{grid-column:2/4}.brand b{font-size:1.25rem}nav.menu{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span>Fresh fruit and vegetables · Pretoria, South Africa</span><span>WhatsApp: +266 6828 7362 · ramaisanthati@gmail.com</span></div></div>
+<div class="modebar" id="modebar" hidden></div>
+<div class="wrap">
+  <header class="main">
+    <a class="brand" href="#home"><img src="img/logo.png" alt="" width="58" height="58"><div><b>RAMI'S STORE</b><span>FRESH FROM THE MARKET TO YOUR TABLE</span></div></a>
+    <nav class="menu" aria-label="Store">
+      <a href="#home" data-r="home">Home</a><a href="#shop" data-r="shop">Shop</a><a href="#orders" data-r="orders">My orders</a><a href="#account" data-r="account" id="accLink">Sign in</a><a class="cartlink" href="#cart" data-r="cart">Cart<span id="cartCount">0</span></a>
+    </nav>
+  </header>
+  <main id="view" tabindex="-1" aria-live="polite"></main>
+  <footer class="main">
+    <div><a href="#policies">Delivery, returns and privacy</a><a href="#shop">Shop</a></div>
+    <div>&copy; 2026 Rami's Fruits and Veggies. All prices in South African rands (R).</div>
+  </footer>
+</div>
+
+<dialog id="payDlg" aria-labelledby="payTitle">
+  <h2 id="payTitle" style="font-size:1.4rem;margin-bottom:6px">Pay with Paystack <span class="pill pending">TEST MODE</span></h2>
+  <p class="muted" style="margin:0">Preview checkout. No money moves. Use the Paystack test card below.</p>
+  <div class="cardbox">Card 4084 0840 8408 4081 · any future expiry · CVV 408</div>
+  <form id="payForm" novalidate>
+    <label class="f" for="pCard">Card number<input id="pCard" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <label class="f" for="pExp">Expiry<input id="pExp" autocomplete="off" placeholder="MM/YY"></label>
+      <label class="f" for="pCvv">CVV<input id="pCvv" inputmode="numeric" autocomplete="off" placeholder="408"></label>
+    </div>
+    <div id="payMsg" role="alert"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" type="button" id="payCancel">Cancel</button><button class="btn red" type="submit" id="payGo">Pay</button></div>
+  </form>
+</dialog>
+
+<script>
+/* ---------- Settings ----------
+   Leave both empty to use the PREVIEW store (data stays in this browser, payments are simulated).
+   Paste your Supabase Project URL and publishable (anon) key to go LIVE. Never paste a secret key here. */
+var CONFIG = { supabaseUrl: 'https://ebnyivsutmxoknfuqbdn.supabase.co', supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVibnlpdnN1dG14b2tuZnVxYmRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMjQ0NTMsImV4cCI6MjExMzgwMDQ1M30.Y4AO6wDeOcmiHbfR_rjvMoD7uQVJuKEUVdqSjVQlMns' };
+var LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
+
+/* ---------- Preview catalogue (the live store reads the same items from the products table) ---------- */
+var DEMO_PRODUCTS = [
+  { id:'apples',   name:'Apples',      description:'Crisp, sweet apples. Good for lunch boxes and snacking.', category:'Fruit',      unit:'kg',   price_cents:3000, image:'img/p-apples.jpg',   in_stock:true },
+  { id:'bananas',  name:'Bananas',     description:'Ripe bananas for breakfast, smoothies and baking.',      category:'Fruit',      unit:'kg',   price_cents:1800, image:'img/p-bananas.jpg',  in_stock:true },
+  { id:'oranges',  name:'Oranges',     description:'Juicy oranges, full of vitamin C.',                      category:'Fruit',      unit:'kg',   price_cents:4000, image:'img/p-oranges.jpg',  in_stock:true },
+  { id:'tomatoes', name:'Tomatoes',    description:'Firm, red tomatoes for salads, stews and braais.',       category:'Vegetables', unit:'kg',   price_cents:4000, image:'img/p-tomatoes.jpg', in_stock:true },
+  { id:'potatoes', name:'Potatoes',    description:'All-round potatoes for mash, chips and roasting.',       category:'Vegetables', unit:'kg',   price_cents:1300, image:'img/p-potatoes.jpg', in_stock:true },
+  { id:'onions',   name:'Onions',      description:'Everyday cooking onions.',                               category:'Vegetables', unit:'kg',   price_cents:2500, image:'img/p-onions.jpg',   in_stock:true },
+  { id:'lettuce',  name:'Lettuce',     description:'Fresh, crunchy lettuce heads.',                          category:'Greens',     unit:'head', price_cents:2500, image:'img/p-lettuce.jpg',  in_stock:true },
+  { id:'lemons', name:'Lemons', description:'Bright, juicy lemons for drinks, cooking and baking.', category:'Fruit', unit:'kg', price_cents:3000, image:'img/p-lemons.jpg', in_stock:true },
+  { id:'pears', name:'Pears', description:'Sweet, soft pears. Ripe and ready to eat.', category:'Fruit', unit:'kg', price_cents:3500, image:'img/p-pears.jpg', in_stock:true },
+  { id:'beetroot', name:'Beetroot', description:'Earthy beetroot with fresh leaves. Roast it, boil it or grate it raw.', category:'Vegetables', unit:'kg', price_cents:1500, image:'img/p-beetroot.jpg', in_stock:true },
+  { id:'carrots', name:'Carrots', description:'Sweet, crunchy carrots with fresh tops.', category:'Vegetables', unit:'kg', price_cents:1500, image:'img/p-carrots.jpg', in_stock:true },
+  { id:'cabbage', name:'Cabbage', description:'Fresh, crisp cabbage heads for salads, stir-fries and braai sides.', category:'Vegetables', unit:'head', price_cents:3000, image:'img/p-cabbage.jpg', in_stock:true },
+  { id:'herbs',    name:'Fresh herbs', description:'A fragrant bunch of fresh herbs. Ask us which are in today.', category:'Greens', unit:'10g', price_cents:1200, image:'img/p-herbs.jpg',    in_stock:true }
+];
+var DEMO_DELIVERY = [
+  { id:'local',   name:'Local delivery in Pretoria', description:'Delivered to your door within Pretoria', fee_cents:5000, needs_address:true },
+  { id:'pickup',  name:'Pickup point',               description:'Collect from an agreed pickup point',     fee_cents:3000, needs_address:false },
+  { id:'collect', name:"Collect from Rami's",        description:'Free. Collect from us in Pretoria',        fee_cents:0,    needs_address:false }
+];
+
+/* ---------- Helpers ---------- */
+function $(s, r) { return (r || document).querySelector(s); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+function money(c) { return 'R' + (c / 100).toFixed(2); }
+var mem = {};
+function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return mem[k] !== undefined ? mem[k] : d; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { mem[k] = v; } }
+function sha(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }); }
+function newRef() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', b = new Uint8Array(8); crypto.getRandomValues(b); for (var i = 0; i < 8; i++) s += a[b[i] % a.length]; return 'RM-' + s; }
+
+/* ---------- Data layer: preview (browser) or live (Supabase) ---------- */
+var sb = null;
+var api = {
+  products: function () { return LIVE ? sb.from('products').select('*').eq('active', true).order('name').then(function (r) { if (r.error) throw r.error; return r.data; }) : Promise.resolve(DEMO_PRODUCTS); },
+  delivery: function () { return LIVE ? sb.from('delivery_options').select('*').eq('active', true).order('fee_cents').then(function (r) { if (r.error) throw r.error; return r.data; }) : Promise.resolve(DEMO_DELIVERY); },
+  user: function () {
+    if (LIVE) return sb.auth.getSession().then(function (r) { var u = r.data.session && r.data.session.user; return u ? { email: u.email, name: (u.user_metadata && u.user_metadata.full_name) || '' } : null; });
+    var d = load('rami_store', { users: {}, session: null, orders: [] });
+    return Promise.resolve(d.session && d.users[d.session] ? { email: d.session, name: d.users[d.session].name } : null);
+  },
+  signUp: function (name, email, pw) {
+    if (LIVE) return sb.auth.signUp({ email: email, password: pw, options: { data: { full_name: name } } }).then(function (r) { if (r.error) throw r.error; return { confirm: !r.data.session }; });
+    return sha(pw).then(function (h) {
+      var d = load('rami_store', { users: {}, session: null, orders: [] });
+      if (d.users[email]) throw new Error('That email already has an account. Sign in instead.');
+      d.users[email] = { name: name, hash: h }; d.session = email; save('rami_store', d); return { confirm: false };
+    });
+  },
+  signIn: function (email, pw) {
+    if (LIVE) return sb.auth.signInWithPassword({ email: email, password: pw }).then(function (r) { if (r.error) throw r.error; });
+    return sha(pw).then(function (h) {
+      var d = load('rami_store', { users: {}, session: null, orders: [] });
+      if (!d.users[email] || d.users[email].hash !== h) throw new Error('Wrong email or password.');
+      d.session = email; save('rami_store', d);
+    });
+  },
+  signOut: function () {
+    if (LIVE) return sb.auth.signOut();
+    var d = load('rami_store', { users: {}, session: null, orders: [] }); d.session = null; save('rami_store', d); return Promise.resolve();
+  },
+  createOrder: function (lines, del, phone, addr) {
+    if (LIVE) return sb.rpc('create_order', { p_items: lines.map(function (l) { return { product_id: l.id, qty: l.qty }; }), p_delivery: del.id, p_phone: phone, p_address: addr })
+      .then(function (r) { if (r.error) throw r.error; var o = Array.isArray(r.data) ? r.data[0] : r.data; return { id: o.id, ref: o.ref, total_cents: o.total_cents }; });
+    var d = load('rami_store', { users: {}, session: null, orders: [] });
+    var sub = lines.reduce(function (t, l) { return t + l.price_cents * l.qty; }, 0);
+    var o = { id: 'o' + Date.now(), ref: newRef(), user: d.session, status: 'pending', delivery_name: del.name, delivery_fee_cents: del.fee_cents,
+      subtotal_cents: sub, total_cents: sub + del.fee_cents, phone: phone, address: addr, created_at: new Date().toISOString(),
+      items: lines.map(function (l) { return { name: l.name, unit: l.unit, qty: l.qty, unit_price_cents: l.price_cents }; }) };
+    d.orders.unshift(o); save('rami_store', d);
+    return Promise.resolve({ id: o.id, ref: o.ref, total_cents: o.total_cents });
+  },
+  orders: function () {
+    if (LIVE) return sb.from('orders').select('*, order_items(*)').order('created_at', { ascending: false }).then(function (r) {
+      if (r.error) throw r.error; return r.data.map(function (o) { o.items = o.order_items || []; return o; }); });
+    var d = load('rami_store', { users: {}, session: null, orders: [] });
+    return Promise.resolve(d.orders.filter(function (o) { return o.user === d.session; }));
+  },
+  markPaidDemo: function (id) { var d = load('rami_store', { users: {}, session: null, orders: [] }); d.orders.forEach(function (o) { if (o.id === id) o.status = 'paid'; }); save('rami_store', d); },
+  payLive: function (orderId) {
+    return sb.auth.getSession().then(function (r) {
+      return fetch(CONFIG.supabaseUrl + '/functions/v1/paystack-checkout', { method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabaseKey, Authorization: 'Bearer ' + r.data.session.access_token },
+        body: JSON.stringify({ order_id: orderId }) }).then(function (x) { return x.json(); });
+    }).then(function (j) { if (!j.authorization_url) throw new Error(j.error || 'Could not start the payment.'); location.href = j.authorization_url; });
+  }
+};
+
+/* ---------- State ---------- */
+var S = { products: [], delivery: [], user: null, cart: load('rami_cart', {}), cat: 'All', q: '', flash: null, pending: null };
+function saveCart() { save('rami_cart', S.cart); updateCount(); }
+function pById(id) { for (var i = 0; i < S.products.length; i++) if (S.products[i].id === id) return S.products[i]; return null; }
+function cartLines() { var out = []; Object.keys(S.cart).forEach(function (id) { var p = pById(id); if (p && p.in_stock && S.cart[id] > 0) out.push(Object.assign({}, p, { qty: Math.min(50, S.cart[id]) })); }); return out; }
+function subtotal(lines) { return lines.reduce(function (t, l) { return t + l.price_cents * l.qty; }, 0); }
+function updateCount() { var n = Object.keys(S.cart).reduce(function (t, k) { return t + S.cart[k]; }, 0); $('#cartCount').textContent = n; }
+function setQty(id, q) { if (q <= 0) delete S.cart[id]; else S.cart[id] = Math.min(50, q); saveCart(); }
+function flash(kind, text) { S.flash = { kind: kind, text: text }; }
+function flashHtml() { var f = S.flash; S.flash = null; return f ? '<div class="msg ' + f.kind + '" role="status">' + esc(f.text) + '</div>' : ''; }
+
+/* ---------- Views ---------- */
+function card(p) {
+  var inCart = S.cart[p.id] || 0;
+  return '<article class="card"><a class="ph" href="#product-' + esc(p.id) + '"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy"><span class="tag">' + money(p.price_cents) + ' <small>/' + esc(p.unit) + '</small></span></a>'
+    + '<div class="b"><span class="cat-l">' + esc(p.category) + '</span><h3><a href="#product-' + esc(p.id) + '">' + esc(p.name) + '</a></h3>'
+    + '<div class="row">' + (p.in_stock ? '<button class="btn sm" data-add="' + esc(p.id) + '" type="button">Add to cart</button>' + (inCart ? '<span class="muted">' + inCart + ' in cart</span>' : '') : '<span class="muted">Out of stock</span>') + '</div></div></article>';
+}
+function vHome() {
+  var feat = S.products.slice(0, 4).map(card).join('');
+  var cats = [['Fruit', 'img/c-fruit.jpg'], ['Vegetables', 'img/c-veg.jpg'], ['Greens', 'img/c-greens.jpg']].map(function (c) {
+    return '<a class="cat" href="#shop" data-cat="' + c[0] + '"><img src="' + c[1] + '" alt=""><span>' + c[0] + '</span></a>'; }).join('');
+  return flashHtml() + '<section class="hero"><div class="in"><h1>Fresh from the market to your table</h1><p>Fruit and vegetables at fair prices in rands. Order online, then have it delivered in Pretoria or collect it from us.</p><div class="btns"><a class="btn red" href="#shop">Shop now</a><a class="btn ghost" style="color:#fff;border-color:#fff" href="#policies">Delivery and returns</a></div></div></section>'
+    + '<div class="facts"><div><b>Fair prices</b>All prices in rands (R)</div><div><b>Fresh every day</b>Quality checked on arrival</div><div><b>3 ways to get it</b>Delivery, pickup point or collection</div><div><b>Safe payment</b>Paystack checkout</div></div>'
+    + '<h2 class="sec">Fresh picks</h2><div class="grid">' + feat + '</div>'
+    + '<h2 class="sec">Shop by category</h2><div class="cats">' + cats + '<a class="cat" href="#shop"><img src="img/c-packs.jpg" alt=""><span>All products</span></a></div>';
+}
+function vShop() {
+  var cats = ['All'].concat(S.products.map(function (p) { return p.category; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+  var q = S.q.toLowerCase();
+  var list = S.products.filter(function (p) { return (S.cat === 'All' || p.category === S.cat) && (!q || (p.name + ' ' + p.description).toLowerCase().indexOf(q) > -1); });
+  return flashHtml() + '<h1 style="color:var(--green)">Shop</h1><div class="tools"><label class="sr" for="q" style="position:absolute;left:-9999px">Search products</label><input id="q" type="search" placeholder="Search apples, tomatoes, herbs" value="' + esc(S.q) + '"><div class="chips" role="group" aria-label="Category">'
+    + cats.map(function (c) { return '<button class="chip" type="button" data-filter="' + esc(c) + '" aria-pressed="' + (S.cat === c) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>'
+    + '<div class="grid" id="results">' + (list.length ? list.map(card).join('') : '<p class="muted">Nothing matches your search.</p>') + '</div>';
+}
+function vProduct(id) {
+  var p = pById(id); if (!p) return '<p>We could not find that product. <a href="#shop">Back to the shop</a></p>';
+  return '<p><a href="#shop">&larr; Back to the shop</a></p><div class="detail"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '"><div><span class="cat-l muted">' + esc(p.category) + '</span><h1>' + esc(p.name) + '</h1><p class="price">' + money(p.price_cents) + ' <small style="font-size:1rem;color:var(--muted)">per ' + esc(p.unit) + '</small></p><p>' + esc(p.description) + '</p>'
+    + (p.in_stock ? '<div class="row" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="qty"><button type="button" data-dq="-1" aria-label="Less">&minus;</button><span id="dq">1</span><button type="button" data-dq="1" aria-label="More">+</button></div><button class="btn red" type="button" data-addn="' + esc(p.id) + '">Add to cart</button></div>' : '<p class="muted">Out of stock right now.</p>')
+    + '<p class="muted" style="margin-top:18px">Final weight and price are confirmed when we pack your order.</p></div></div>';
+}
+function vCart() {
+  var L = cartLines();
+  if (!L.length) return flashHtml() + '<h1 style="color:var(--green)">Your cart</h1><div class="panel"><p>Your cart is empty.</p><a class="btn" href="#shop">Start shopping</a></div>';
+  var rows = L.map(function (l) { return '<div class="line"><img src="' + esc(l.image) + '" alt=""><div><b>' + esc(l.name) + '</b><div class="muted">' + money(l.price_cents) + ' per ' + esc(l.unit) + '</div></div><div class="qty"><button type="button" data-q="' + esc(l.id) + ':-1" aria-label="Less ' + esc(l.name) + '">&minus;</button><span>' + l.qty + '</span><button type="button" data-q="' + esc(l.id) + ':1" aria-label="More ' + esc(l.name) + '">+</button></div><div class="lt"><b>' + money(l.price_cents * l.qty) + '</b> <button class="btn ghost sm" type="button" data-rm="' + esc(l.id) + '">Remove</button></div></div>'; }).join('');
+  return flashHtml() + '<h1 style="color:var(--green)">Your cart</h1><div class="two"><div class="panel">' + rows + '</div><div class="panel sum"><div><span>Subtotal</span><b>' + money(subtotal(L)) + '</b></div><div class="muted"><span>Delivery</span><span>chosen at checkout</span></div><a class="btn red" style="text-align:center;margin-top:10px" href="#checkout">Go to checkout</a><a class="btn ghost" style="text-align:center" href="#shop">Keep shopping</a></div></div>';
+}
+function vAccount(mode) {
+  if (S.user) return flashHtml() + '<h1 style="color:var(--green)">My account</h1><div class="panel"><p>Signed in as <b>' + esc(S.user.name || S.user.email) + '</b><br><span class="muted">' + esc(S.user.email) + '</span></p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#orders">My orders</a><button class="btn ghost" type="button" id="signout">Sign out</button></div></div>';
+  var su = mode === 'signup';
+  return flashHtml() + '<h1 style="color:var(--green)">' + (su ? 'Create your account' : 'Sign in') + '</h1><div class="panel" style="max-width:480px"><div class="tabs"><button class="chip" type="button" data-mode="signin" aria-pressed="' + !su + '">Sign in</button><button class="chip" type="button" data-mode="signup" aria-pressed="' + su + '">Create account</button></div>'
+    + '<form id="authForm" novalidate data-form="' + (su ? 'signup' : 'signin') + '">' + (su ? '<label class="f" for="aName">Your name<input id="aName" autocomplete="name" required></label>' : '')
+    + '<label class="f" for="aEmail">Email<input id="aEmail" type="email" autocomplete="email" required></label><label class="f" for="aPw">Password' + (su ? ' (at least 8 characters)' : '') + '<input id="aPw" type="password" autocomplete="' + (su ? 'new-password' : 'current-password') + '" required></label>'
+    + '<div id="aMsg" role="alert"></div><button class="btn" type="submit">' + (su ? 'Create account' : 'Sign in') + '</button></form>'
+    + (LIVE ? '' : '<p class="muted" style="font-size:.9rem">Preview mode: accounts stay in this browser only. Do not use a real password.</p>') + '</div>';
+}
+var CC = [['South Africa','+27'],['Lesotho','+266'],['Eswatini','+268'],['Botswana','+267'],['Namibia','+264'],['Zimbabwe','+263'],['Mozambique','+258'],['Zambia','+260'],['Malawi','+265'],['Angola','+244'],['Madagascar','+261'],['Mauritius','+230'],['Seychelles','+248'],['Comoros','+269'],['Tanzania','+255'],['DR Congo','+243']];
+function vCheckout() {
+  var L = cartLines();
+  if (!L.length) return '<h1 style="color:var(--green)">Checkout</h1><div class="panel"><p>Your cart is empty.</p><a class="btn" href="#shop">Start shopping</a></div>';
+  if (!S.user) { flash('err', 'Sign in or create an account to check out.'); S.after = 'checkout'; return vAccount(S.mode); }
+  var d = S.pending || {};
+  var opts = S.delivery.map(function (o, i) { return '<label class="opt"><input type="radio" name="del" value="' + esc(o.id) + '"' + ((d.del ? d.del === o.id : i === 0) ? ' checked' : '') + '><span><b>' + esc(o.name) + ' · ' + (o.fee_cents ? money(o.fee_cents) : 'Free') + '</b><span class="muted">' + esc(o.description) + '</span></span></label>'; }).join('');
+  return '<h1 style="color:var(--green)">Checkout</h1><form id="coForm" novalidate class="two"><div class="panel"><h2 style="font-size:1.3rem;margin-bottom:10px">Delivery</h2>' + opts
+    + '<div id="addr"><label class="f" for="cStreet">Street address<input id="cStreet" autocomplete="street-address" value="' + esc(d.street) + '"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="f" for="cSub">Suburb<input id="cSub" value="' + esc(d.suburb) + '"></label><label class="f" for="cCity">City<input id="cCity" value="' + esc(d.city || 'Pretoria') + '"></label></div><label class="f" for="cCode">Postal code<input id="cCode" inputmode="numeric" maxlength="4" value="' + esc(d.code) + '"></label></div>'
+    + '<div class="f"><label for="cCc">Phone or WhatsApp</label><div class="phone"><select id="cCc" aria-label="Country calling code">' + CC.map(function (c) { return '<option value="' + c[1] + '"' + (c[1] === (d.cc || '+27') ? ' selected' : '') + '>' + esc(c[0]) + ' ' + c[1] + '</option>'; }).join('') + '</select><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="82 123 4567" value="' + esc(d.phoneNum) + '" aria-label="Phone number without the country code"></div></div><label class="f" for="cNote">Note for us (optional)<textarea id="cNote" rows="2" maxlength="200">' + esc(d.note) + '</textarea></label><div id="coMsg" role="alert"></div></div>'
+    + '<div class="panel sum" id="coSum"></div></form>';
+}
+function vOrders(list) {
+  if (!S.user) { flash('err', 'Sign in to see your orders.'); S.after = 'orders'; return vAccount(S.mode); }
+  var h = flashHtml() + '<h1 style="color:var(--green)">My orders</h1>';
+  if (!list.length) return h + '<div class="panel"><p>You have no orders yet.</p><a class="btn" href="#shop">Start shopping</a></div>';
+  return h + list.map(function (o) {
+    var a = o.address || {};
+    return '<article class="panel order"><header><div><b>' + esc(o.ref) + '</b> <span class="muted">' + esc(new Date(o.created_at).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' })) + '</span></div><span class="pill ' + esc(o.status) + '">' + esc(o.status.toUpperCase()) + '</span></header>'
+      + '<ul style="margin:0 0 8px;padding-left:20px">' + o.items.map(function (i) { return '<li>' + esc(i.name) + ' × ' + i.qty + ' ' + esc(i.unit) + ' · ' + money(i.unit_price_cents * i.qty) + '</li>'; }).join('') + '</ul>'
+      + '<div class="muted">' + esc(o.delivery_name) + ' (' + (o.delivery_fee_cents ? money(o.delivery_fee_cents) : 'free') + ')' + (a.street ? ' · ' + esc(a.street) + ', ' + esc(a.suburb) + ', ' + esc(a.city) : '') + '</div>'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px"><b>Total ' + money(o.total_cents) + '</b>' + (o.status === 'pending' ? '<button class="btn red sm" type="button" data-pay="' + esc(o.id) + '" data-total="' + o.total_cents + '">Pay now</button>' : '') + '</div></article>';
+  }).join('');
+}
+function vPolicies() {
+  return '<h1 style="color:var(--green)">Delivery, returns and privacy</h1><div class="panel pol"><p class="muted">Plain-English drafts. Rami reviews and updates these before taking real payments.</p>'
+    + '<h3>Delivery</h3><p>We deliver within Pretoria, or you can use a pickup point or collect from us. The delivery fee is shown at checkout. We confirm your delivery time by phone or WhatsApp.</p>'
+    + '<h3>Returns and refunds</h3><p>Fresh produce must be right when you get it. If something is not fresh or not what you ordered, contact us the same day on +266 6828 7362 or ramaisanthati@gmail.com with your order number and a photo. We replace the item or refund it in rands. This sits alongside your rights under the Consumer Protection Act.</p>'
+    + '<h3>Payments</h3><p>Payments are handled by Paystack. We never see or store your card details. Right now the store is in test mode, so no real money is taken.</p>'
+    + '<h3>Privacy (POPIA)</h3><p>We keep your name, email, phone number, delivery address and orders so that we can deliver them and support you. We do not sell your details. You can ask us to see, correct or delete your data at any time. Your data is stored with Supabase and Paystack. You can complain to the Information Regulator at inforegulator.org.za.</p></div>';
+}
+
+/* ---------- Router ---------- */
+var busy = false;
+function route() {
+  var h = (location.hash || '#home').slice(1), v = $('#view'), name = h.split('-')[0];
+  document.querySelectorAll('nav.menu a').forEach(function (a) { a.removeAttribute('aria-current'); if (a.getAttribute('data-r') === (name === 'product' ? 'shop' : name === 'checkout' ? 'cart' : name)) a.setAttribute('aria-current', 'page'); });
+  $('#accLink').textContent = S.user ? 'My account' : 'Sign in';
+  var html;
+  if (name === 'shop') html = vShop();
+  else if (name === 'product') html = vProduct(h.slice(8));
+  else if (name === 'cart') html = vCart();
+  else if (name === 'account') html = vAccount(S.mode);
+  else if (name === 'checkout') html = vCheckout();
+  else if (name === 'orders') { if (!S.user) { v.innerHTML = vOrders([]); return; } v.innerHTML = '<p class="muted">Loading your orders...</p>'; api.orders().then(function (l) { if ((location.hash || '').slice(1) === 'orders') { v.innerHTML = vOrders(l); } }).catch(function (e) { v.innerHTML = '<div class="msg err">' + esc(e.message || 'Could not load your orders.') + '</div>'; }); return; }
+  else if (name === 'policies') html = vPolicies();
+  else html = vHome();
+  v.innerHTML = html;
+  if (name === 'checkout' && S.user && cartLines().length) coInit();
+  window.scrollTo(0, 0);
+}
+function refresh() { var y = window.scrollY; route(); window.scrollTo(0, y); }
+
+/* ---------- Checkout ---------- */
+function selDel() { var r = $('input[name="del"]:checked'); for (var i = 0; i < S.delivery.length; i++) if (r && S.delivery[i].id === r.value) return S.delivery[i]; return S.delivery[0]; }
+function coInit() {
+  function sum() { var L = cartLines(), d = selDel(), sub = subtotal(L); $('#addr').hidden = !d.needs_address;
+    $('#coSum').innerHTML = '<h2 style="font-size:1.3rem">Order summary</h2>' + L.map(function (l) { return '<div><span>' + esc(l.name) + ' × ' + l.qty + '</span><span>' + money(l.price_cents * l.qty) + '</span></div>'; }).join('')
+      + '<div style="border-top:1px solid var(--line);padding-top:6px"><span>Subtotal</span><span>' + money(sub) + '</span></div><div><span>' + esc(d.name) + '</span><span>' + (d.fee_cents ? money(d.fee_cents) : 'Free') + '</span></div><div class="tot"><span>Total</span><span>' + money(sub + d.fee_cents) + '</span></div>'
+      + '<button class="btn red" type="submit" id="coGo">Pay with Paystack</button><p class="muted" style="font-size:.85rem;margin:0">' + (LIVE ? 'Test mode: you pay on Paystack with a test card.' : 'Preview: payment is simulated. Test mode only, no money moves.') + '</p>'; }
+  document.querySelectorAll('input[name="del"]').forEach(function (r) { r.addEventListener('change', sum); }); sum();
+  $('#coForm').addEventListener('submit', function (e) {
+    e.preventDefault(); if (busy) return;
+    var d = selDel(), m = $('#coMsg'), cc = $('#cCc').value, phoneNum = $('#cPhone').value.trim(), digits = phoneNum.replace(/[^0-9]/g, '').replace(/^0+/, ''), phone = cc + digits, a = { street: $('#cStreet').value.trim(), suburb: $('#cSub').value.trim(), city: $('#cCity').value.trim(), code: $('#cCode').value.trim(), note: $('#cNote').value.trim() };
+    S.pending = { del: d.id, cc: cc, phoneNum: phoneNum, phone: phone, street: a.street, suburb: a.suburb, city: a.city, code: a.code, note: a.note };
+    function bad(t) { m.innerHTML = '<div class="msg err">' + esc(t) + '</div>'; }
+    if (!/^[0-9 ()-]+$/.test(phoneNum) || digits.length < 7 || digits.length > 12) return bad('Enter your phone or WhatsApp number without the country code, for example 82 123 4567.');
+    if (d.needs_address && (a.street.length < 3 || a.suburb.length < 2 || !/^[0-9]{4}$/.test(a.code))) return bad('Enter your street, suburb and a 4-digit postal code.');
+    busy = true; $('#coGo').disabled = true; m.innerHTML = '';
+    api.createOrder(cartLines(), d, phone, d.needs_address ? a : {}).then(function (o) { S.pending = null; startPay(o.id, o.total_cents, true); })
+      .catch(function (err) { busy = false; $('#coGo').disabled = false; bad(err.message || 'Could not place the order.'); });
+  });
+}
+var payFor = null;
+function startPay(orderId, total, fromCheckout) {
+  if (LIVE) { busy = false; api.payLive(orderId).catch(function (e) { busy = false; flash('err', e.message); if (fromCheckout) { S.cart = {}; saveCart(); } location.hash = '#orders'; route(); }); if (fromCheckout) { S.cart = {}; saveCart(); } return; }
+  payFor = { id: orderId, total: total, fromCheckout: fromCheckout }; busy = false;
+  $('#payGo').textContent = 'Pay ' + money(total); $('#payMsg').innerHTML = ''; $('#payForm').reset();
+  var dlg = $('#payDlg'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  $('#pCard').focus();
+}
+$('#payCancel').addEventListener('click', function () { $('#payDlg').close(); if (payFor && payFor.fromCheckout) { S.cart = {}; saveCart(); flash('err', 'Payment cancelled. Your order is saved. Press Pay now when you are ready.'); location.hash = '#orders'; route(); } payFor = null; });
+$('#payForm').addEventListener('submit', function (e) {
+  e.preventDefault(); if (!payFor) return;
+  var card = $('#pCard').value.replace(/\s/g, ''), exp = $('#pExp').value.trim(), cvv = $('#pCvv').value.trim(), m = $('#payMsg');
+  if (!/^\d{2}\/\d{2}$/.test(exp) || !/^\d{3}$/.test(cvv)) { m.innerHTML = '<div class="msg err">Enter the expiry as MM/YY and a 3-digit CVV.</div>'; return; }
+  if (card !== '4084084084084081') { m.innerHTML = '<div class="msg err">Card declined. In test mode use 4084 0840 8408 4081.</div>'; return; }
+  api.markPaidDemo(payFor.id); $('#payDlg').close(); S.cart = {}; saveCart(); payFor = null;
+  flash('ok', 'Payment received (test). Thank you! We will confirm your delivery by phone or WhatsApp.'); location.hash = '#orders'; route();
+});
+
+/* ---------- Events ---------- */
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-add],[data-addn],[data-dq],[data-q],[data-rm],[data-filter],[data-cat],[data-mode],[data-pay],#signout'); if (!t) return;
+  if (t.hasAttribute('data-add')) { var id = t.getAttribute('data-add'); setQty(id, (S.cart[id] || 0) + 1); refresh(); }
+  else if (t.hasAttribute('data-addn')) { var n = parseInt($('#dq').textContent, 10) || 1; setQty(t.getAttribute('data-addn'), (S.cart[t.getAttribute('data-addn')] || 0) + n); flash('ok', 'Added to your cart.'); location.hash = '#cart'; }
+  else if (t.hasAttribute('data-dq')) { var el = $('#dq'); el.textContent = Math.max(1, Math.min(50, (parseInt(el.textContent, 10) || 1) + parseInt(t.getAttribute('data-dq'), 10))); }
+  else if (t.hasAttribute('data-q')) { var p = t.getAttribute('data-q').split(':'); setQty(p[0], (S.cart[p[0]] || 0) + parseInt(p[1], 10)); refresh(); }
+  else if (t.hasAttribute('data-rm')) { setQty(t.getAttribute('data-rm'), 0); refresh(); }
+  else if (t.hasAttribute('data-filter')) { S.cat = t.getAttribute('data-filter'); refresh(); }
+  else if (t.hasAttribute('data-cat')) { S.cat = t.getAttribute('data-cat'); }
+  else if (t.hasAttribute('data-mode')) { S.mode = t.getAttribute('data-mode'); refresh(); }
+  else if (t.hasAttribute('data-pay')) { startPay(t.getAttribute('data-pay'), parseInt(t.getAttribute('data-total'), 10), false); }
+  else if (t.id === 'signout') { api.signOut().then(function () { S.user = null; flash('ok', 'You are signed out.'); location.hash = '#home'; route(); }); }
+});
+document.addEventListener('input', function (e) { if (e.target.id === 'q') { S.q = e.target.value; var pos = e.target.selectionStart; route(); var q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); } });
+document.addEventListener('submit', function (e) {
+  if (e.target.id !== 'authForm') return; e.preventDefault();
+  var f = e.target, su = f.getAttribute("data-form") === "signup", m = $('#aMsg'), email = $('#aEmail').value.trim().toLowerCase(), pw = $('#aPw').value, name = su ? $('#aName').value.trim() : '';
+  function bad(t) { m.innerHTML = '<div class="msg err">' + esc(t) + '</div>'; }
+  if (su && name.length < 2) return bad('Enter your name.');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad('Enter a valid email address.');
+  if (pw.length < 8) return bad('Your password needs at least 8 characters.');
+  (su ? api.signUp(name, email, pw) : api.signIn(email, pw)).then(function (r) {
+    if (r && r.confirm) { flash('ok', 'Check your email and press the confirmation link, then sign in.'); S.mode = 'signin'; return route(); }
+    return api.user().then(function (u) { S.user = u; var go = S.after || 'orders'; S.after = null; flash('ok', 'Welcome, ' + (u.name || u.email) + '.'); location.hash = '#' + go; route(); });
+  }).catch(function (err) { bad(err.message || 'Something went wrong. Try again.'); });
+});
+window.addEventListener('hashchange', route);
+
+/* ---------- Start ---------- */
+function start() {
+  updateCount();
+  var bar = $('#modebar'); bar.hidden = false;
+  bar.textContent = LIVE ? 'Demo store in test mode: pay with a Paystack test card. No real money is taken.' : 'Preview store: orders and accounts stay in your browser and payments are simulated. Test mode only.';
+  var go = function () {
+    Promise.all([api.products(), api.delivery(), api.user()]).then(function (r) { S.products = r[0]; S.delivery = r[1]; S.user = r[2]; S.mode = 'signin'; route(); })
+      .catch(function (e) { $('#view').innerHTML = '<div class="msg err">The store could not load: ' + esc(e.message || 'unknown error') + '</div>'; });
+  };
+  if (LIVE) { var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'; s.onload = function () { sb = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey); go(); }; document.head.appendChild(s); }
+  else go();
+}
+start();
+</script>
+</body>
+</html>
